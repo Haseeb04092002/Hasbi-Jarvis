@@ -1,0 +1,25 @@
+{% extends "mater_view.html" %}
+
+{% block title %}
+    Array Functions
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Array Functions</h2>
+
+    <form method="post" action="/array-functions">
+        <div class="mb-3">
+            <label for="array_values" class="form-label">Input array values</label>
+            <textarea class="form-control" id="array_values" name="array_values" rows="3" placeholder="Enter array values separated by commas (e.g., 1,2,3,4)"></textarea>
+        </div>
+        {% if array_values %}
+            <div class="mb-3">
+                <label for="array_values" class="form-label">Array Values</label>
+                <input type="text" class="form-control" id="array_values" name="array_values" value="{{ array_values }}" readonly>
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">submit</button>
+    </form>
+</div>
+{% endblock %}

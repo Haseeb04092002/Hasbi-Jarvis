@@ -1,0 +1,189 @@
+{% extends "mater_view.html" %}
+
+{% block title %}
+Hasbi Gpt
+{% endblock %}
+
+{% block content %}
+<style>
+    .chatbot-card {
+        max-width: 450px;
+        margin: 2rem auto;
+        border: none;
+        border-radius: 1rem;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        background-color: #f8f6fd; /* pale purple background */
+    }
+    .chatbot-header {
+        background-color: #6f42c1;
+        color: white;
+        padding: 1rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+    }
+    .chatbot-body {
+        height: 500px;
+        overflow-y: auto;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+    }
+    .bot-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 50%;
+        background-color: white;
+        color: #6f42c1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 1.2rem;
+        margin-right: 0.75rem;
+        flex-shrink: 0;
+    }
+    .chat-bubble {
+        max-width: 80%;
+        padding: 0.75rem 1rem;
+        border-radius: 1rem;
+        font-size: 0.95rem;
+        margin-bottom: 1rem;
+        word-wrap: break-word;
+    }
+    .chat-bubble p:last-child {
+        margin-bottom: 0;
+    }
+    /* AI Message */
+    .bot-message-wrapper {
+        display: flex;
+        align-items: flex-start;
+        align-self: flex-start;
+    }
+    .bot-bubble {
+        background-color: #f1eefb;
+        color: #333;
+        border-top-left-radius: 0;
+    }
+    /* User Message */
+    .user-bubble {
+        background-color: #6f42c1;
+        color: white;
+        border-top-right-radius: 0;
+        align-self: flex-end;
+    }
+    .chatbot-footer {
+        padding: 1rem;
+        background-color: white;
+    }
+    .chat-input-group {
+        border: 1px solid #dee2e6;
+        border-radius: 2rem;
+        padding: 0.25rem 0.5rem;
+        background-color: white;
+    }
+    .chat-input-group input {
+        border: none;
+        box-shadow: none;
+        background: transparent;
+    }
+    .chat-input-group input:focus {
+        border: none;
+        box-shadow: none;
+    }
+    .btn-send {
+        background-color: #6f42c1;
+        color: white;
+        border-radius: 50%;
+        width: 40px;
+        height: 40px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: none;
+        flex-shrink: 0;
+    }
+    .btn-send:hover {
+        background-color: #59339d;
+        color: white;
+    }
+    pre {
+        background-color: #212529 !important;
+        color: #f8f9fa !important;
+        padding: 1rem;
+        border-radius: 0.5rem;
+        overflow-x: auto;
+    }
+</style>
+
+<div class="container">
+    <div class="card chatbot-card">
+        <!-- Header -->
+        <div class="chatbot-header">
+            <div class="d-flex align-items-center">
+                <div class="bot-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <h5 class="mb-0 fw-bold">Chatbot</h5>
+            </div>
+            <div>
+                <a href="/hasbi-gpt/clear" class="text-white" title="Clear Chat"><i class="bi bi-trash"></i></a>
+            </div>
+        </div>
+
+        <!-- Chat Body -->
+        <div class="chatbot-body" id="chatBody">
+            <!-- Initial Greeting -->
+            <div class="bot-message-wrapper">
+                <div class="bot-avatar">
+                    <i class="bi bi-robot"></i>
+                </div>
+                <div class="chat-bubble bot-bubble">
+                    Hey there 👋<br>How can I help you today?
+                </div>
+            </div>
+
+            {% if chat_history %}
+                {% for msg in chat_history %}
+                    {% if msg.role == 'user' %}
+                    <!-- User Message -->
+                    <div class="chat-bubble user-bubble shadow-sm">
+                        {{ msg.content }}
+                    </div>
+                    {% elif msg.role == 'ai' %}
+                    <!-- Bot Message -->
+                    <div class="bot-message-wrapper">
+                        <div class="bot-avatar shadow-sm">
+                            <i class="bi bi-robot"></i>
+                        </div>
+                        <div class="chat-bubble bot-bubble shadow-sm">
+                            {{ msg.content | safe }}
+                        </div>
+                    </div>
+                    {% endif %}
+                {% endfor %}
+            {% endif %}
+        </div>
+
+        <!-- Footer / Input -->
+        <div class="chatbot-footer border-top">
+            <form method="post" action="/hasbi-gpt">
+                <div class="chat-input-group d-flex align-items-center shadow-sm">
+                    <input type="text" class="form-control" id="prompt" name="prompt" placeholder="Message..." required autocomplete="off">
+                    <button type="submit" class="btn-send shadow-sm">
+                        <i class="bi bi-arrow-up"></i>
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+<script>
+    // Scroll to the bottom of the chat automatically
+    const chatBody = document.getElementById('chatBody');
+    if (chatBody) {
+        chatBody.scrollTop = chatBody.scrollHeight;
+    }
+</script>
+{% endblock %}

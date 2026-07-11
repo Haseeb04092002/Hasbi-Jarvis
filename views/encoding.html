@@ -1,0 +1,25 @@
+{% extends "mater_view.html" %}
+
+{% block title %}
+    Enter some name to endcode it in secret and decode it back to normal
+{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <h2>Enter some name to endcode it in secret and decode it back to normal</h2>
+
+    <form method="post" action="/encoding">
+        <div class="mb-3">
+            <label for="input_text" class="form-label">Input Text</label>
+            <input type="text" class="form-control" id="input_text" name="input_text" required>
+        </div>
+        {% if encoded_text %}
+            <div class="mb-3">
+                <label for="encoded_text" class="form-label">Encoded Text</label>
+                <input type="text" class="form-control" id="encoded_text" name="encoded_text" value="{{ encoded_text }}" readonly>
+            </div>
+        {% endif %}
+        <button type="submit" class="btn btn-primary">Encode</button>
+    </form>
+</div>
+{% endblock %}
